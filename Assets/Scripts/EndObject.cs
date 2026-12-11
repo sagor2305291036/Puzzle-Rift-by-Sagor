@@ -1,6 +1,5 @@
 
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 public class EndObject : MonoBehaviour
 {
@@ -8,16 +7,7 @@ public class EndObject : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {
-            int nextScene = SceneManager.GetActiveScene().buildIndex + 1;
-
-            if (nextScene < SceneManager.sceneCountInBuildSettings)
-            {
-                SceneManager.LoadScene(nextScene);
-            }
-            else
-            {
-                Debug.Log("No more scenes!");
-            }
+            LevelManager.ReportLevelEnd();
         }
     }
 }

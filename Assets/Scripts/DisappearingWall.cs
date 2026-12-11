@@ -1,6 +1,5 @@
 
 using UnityEngine;
-using UnityEngine.SceneManagement;
 using System.Collections;
 
 public class DisappearingWall : MonoBehaviour
@@ -65,9 +64,7 @@ public class DisappearingWall : MonoBehaviour
     {
         if (isVisible && other.CompareTag("Player"))
         {
-            SceneManager.LoadScene(
-                SceneManager.GetActiveScene().buildIndex
-            );
+            LevelManager.ReportPlayerHit();
         }
     }
 }

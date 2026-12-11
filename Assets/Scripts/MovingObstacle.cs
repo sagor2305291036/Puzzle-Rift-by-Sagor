@@ -1,6 +1,5 @@
 
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 public class MovingObstacle : MonoBehaviour
 {
@@ -16,6 +15,7 @@ public class MovingObstacle : MonoBehaviour
 
     public float moveDistance = 3f;
     public float moveSpeed = 2f;
+    public float timeOffset = 0f;
 
     [Header("Rotation")]
     public float rotationSpeed = 180f;
@@ -34,7 +34,7 @@ public class MovingObstacle : MonoBehaviour
 
     void Update()
     {
-        float phase = Time.time * moveSpeed;
+        float phase = Time.time * moveSpeed + timeOffset;
 
         float movement = Mathf.PingPong(
             phase, moveDistance * 2f
@@ -81,9 +81,7 @@ public class MovingObstacle : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {
-            SceneManager.LoadScene(
-                SceneManager.GetActiveScene().buildIndex
-            );
+            LevelManager.ReportPlayerHit();
         }
     }
 }
